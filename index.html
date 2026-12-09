@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090811">
+  <meta name="description" content="Meet Creative Studio — 2D and 3D animation, video editing, compositing, VFX and website design.">
+  <title>Meet Creative Studio | Creative Digital Experiences</title>
+  <style>
+    :root {
+      --bg: #090811;
+      --panel: #121020;
+      --panel-2: #19152b;
+      --purple: #9b5cff;
+      --purple-2: #6f35d8;
+      --text: #f7f4ff;
+      --muted: #aaa4bd;
+      --line: rgba(255,255,255,.10);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .top-glow {
+      position: absolute; inset: 0 0 auto; height: 720px; pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse at 72% 8%, rgba(120,55,220,.24), transparent 48%),
+                  radial-gradient(ellipse at 12% 38%, rgba(91,43,167,.14), transparent 42%);
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(9,8,17,.82); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.5px; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px;
+      background: linear-gradient(135deg, #b27aff, #6325c7); box-shadow: 0 8px 28px rgba(137,76,235,.3);
+      font-size: 20px;
+    }
+    .brand span:last-child { font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .nav-links a.active { color: white; }
+    .nav-cta, .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 999px; padding: 12px 20px;
+      color: white; font-weight: 700; font-size: 14px; cursor: pointer;
+      background: linear-gradient(110deg, var(--purple-2), var(--purple)); box-shadow: 0 8px 28px rgba(130,70,220,.22);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover, .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(130,70,220,.35); }
+    .btn.secondary { background: transparent; border-color: rgba(190,150,255,.42); box-shadow: none; color: #e6d7ff; }
+    .menu-btn { display: none; background: none; color: white; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; }
+    .hero { padding: 104px 0 88px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #d8c2ff; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 24px; height: 1px; background: var(--purple); }
+    h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1.04; letter-spacing: -3.5px; margin: 20px 0; }
+    .gradient-text { background: linear-gradient(100deg, #fff 8%, #c79aff 53%, #8b4af0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 17px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 38px; color: var(--muted); font-size: 13px; }
+    .hero-meta strong { display: block; color: white; font-size: 20px; }
+    .hero-art { min-height: 420px; position: relative; display: grid; place-items: center; }
+    .orbit { width: min(390px, 100%); aspect-ratio: 1; border: 1px solid rgba(182,137,255,.25); border-radius: 50%; position: relative; display: grid; place-items: center; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(182,137,255,.18); border-radius: 50%; inset: 10%; }
+    .orbit:after { inset: 22%; border-style: dashed; }
+    .core {
+      width: 180px; height: 180px; border-radius: 38px; transform: rotate(-9deg);
+      display: grid; place-items: center; font-size: 76px;
+      background: linear-gradient(145deg, #322052, #130f21 65%); border: 1px solid rgba(205,174,255,.35);
+      box-shadow: 0 0 90px rgba(137,76,235,.35), inset 0 0 45px rgba(145,87,230,.16);
+    }
+    .float-card {
+      position: absolute; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(24,20,39,.88); backdrop-filter: blur(12px); color: #e7dcff; font-size: 13px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.28);
+    }
+    .float-card.one { top: 13%; left: -2%; }
+    .float-card.two { right: -4%; top: 35%; }
+    .float-card.three { bottom: 12%; left: 7%; }
+    section { padding: 86px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .section-head h2 { margin: 10px 0 0; font-size: clamp(30px, 4vw, 45px); letter-spacing: -1.8px; line-height: 1.12; }
+    .section-head p { max-width: 440px; color: var(--muted); margin: 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .service-card, .project-card, .about-panel, .contact-panel {
+      background: linear-gradient(145deg, rgba(26,21,43,.94), rgba(15,13,25,.96));
+      border: 1px solid var(--line); border-radius: 20px;
+    }
+    .service-card { padding: 25px; transition: transform .25s, border-color .25s; }
+    .service-card:hover, .project-card:hover { transform: translateY(-5px); border-color: rgba(174,125,255,.48); }
+    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 15px; background: rgba(153,91,255,.15); font-size: 24px; margin-bottom: 18px; }
+    .service-card h3 { margin: 0 0 8px; font-size: 19px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .service-tag { display: inline-block; margin-top: 18px; color: #c8a8ff; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .portfolio { background: linear-gradient(180deg, transparent, rgba(31,20,51,.35), transparent); }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .filter-btn { padding: 8px 15px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 13px; }
+    .filter-btn.active, .filter-btn:hover { background: rgba(151,91,255,.18); border-color: rgba(174,125,255,.5); color: white; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card { overflow: hidden; transition: .25s; }
+    .project-visual { min-height: 205px; display: grid; place-items: center; font-size: 55px; position: relative; overflow: hidden; }
+    .project-visual:before { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; filter: blur(3px); opacity: .65; }
+    .visual-a { background: linear-gradient(135deg, #302050, #141020); } .visual-a:before { background: #8c4de5; }
+    .visual-b { background: linear-gradient(135deg, #202b48, #151022); } .visual-b:before { background: #4269c8; }
+    .visual-c { background: linear-gradient(135deg, #43264b, #171020); } .visual-c:before { background: #d35cba; }
+    .visual-d { background: linear-gradient(135deg, #183a3b, #111a24); } .visual-d:before { background: #38b6a6; }
+    .visual-e { background: linear-gradient(135deg, #49351f, #1b1420); } .visual-e:before { background: #d99545; }
+    .visual-f { background: linear-gradient(135deg, #28224b, #141020); } .visual-f:before { background: #9165ed; }
+    .project-visual span { position: relative; z-index: 1; filter: drop-shadow(0 10px 15px rgba(0,0,0,.35)); }
+    .project-info { padding: 18px 19px 20px; }
+    .project-info h3 { margin: 0 0 4px; font-size: 17px; }
+    .project-info p { margin: 0; color: var(--muted); font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 35px; align-items: center; }
+    .about-art { min-height: 330px; border-radius: 24px; border: 1px solid var(--line); display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(139,77,220,.35), transparent 55%), #121020; font-size: 100px; }
+    .about-copy h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -1.7px; margin: 12px 0 17px; }
+    .about-copy p { color: var(--muted); }
+    .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 23px 0 0; padding: 0; list-style: none; color: #e9e1f7; font-size: 14px; }
+    .ticks li:before { content: "✦"; color: #b987ff; margin-right: 9px; }
+    .contact-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; }
+    .contact-panel { padding: 30px; }
+    .contact-panel h3 { font-size: 23px; margin: 0 0 10px; }
+    .contact-panel p { color: var(--muted); font-size: 14px; }
+    .contact-detail { margin-top: 25px; display: flex; gap: 12px; align-items: center; color: #e8dcff; font-size: 14px; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #ded5ee; font-size: 13px; font-weight: 600; }
+    input, textarea, select { width: 100%; border: 1px solid rgba(255,255,255,.12); border-radius: 11px; padding: 12px 13px; background: #0d0b17; color: white; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(155,92,255,.12); }
+    textarea { min-height: 115px; resize: vertical; }
+    select option { background: #141020; }
+    form .btn { grid-column: 1 / -1; justify-self: start; }
+    .form-note { grid-column: 1 / -1; margin: -4px 0 0; color: var(--muted); font-size: 12px; }
+    .cta-band { padding: 34px; border-radius: 24px; border: 1px solid rgba(181,135,255,.25); background: radial-gradient(ellipse at 80% 20%, rgba(135,76,225,.25), transparent 45%), #151024; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .cta-band h2 { margin: 0 0 6px; font-size: clamp(23px, 3vw, 32px); }
+    .cta-band p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 27px 0; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .socials { display: flex; gap: 18px; }
+    .socials a:hover { color: white; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 850px) {
+      .nav-links { gap: 16px; } .hero { grid-template-columns: 1fr; padding-top: 75px; }
+      .hero-art { min-height: 350px; } .services-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 68px; } .menu-btn { display: inline-block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: #100d1b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      h1 { letter-spacing: -2px; } .hero { padding: 65px 0 55px; gap: 15px; }
+      .hero-copy { font-size: 15px; } .hero-art { min-height: 300px; }
+      .orbit { width: 280px; } .core { width: 130px; height: 130px; font-size: 55px; border-radius: 28px; }
+      .float-card { font-size: 11px; padding: 9px 11px; }
+      section { padding: 65px 0; } .section-head { display: block; } .section-head p { margin-top: 13px; }
+      .services-grid, .projects-grid { grid-template-columns: 1fr; }
+      .service-card { padding: 22px; } .project-visual { min-height: 190px; }
+      .ticks { grid-template-columns: 1fr; } .contact-panel { padding: 22px; }
+      form { grid-template-columns: 1fr; } .field.full, form .btn, .form-note { grid-column: 1; }
+      .cta-band { padding: 25px; align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  
+    /* LIGHT THEME OVERRIDES */
+    :root {
+      --bg: #f7f5fc;
+      --panel: #ffffff;
+      --panel-2: #f0eafd;
+      --text: #211832;
+      --muted: #6f6880;
+      --line: rgba(49, 31, 78, .13);
+    }
+    body { background: var(--bg); color: var(--text); }
+    .top-glow {
+      background: radial-gradient(ellipse at 72% 8%, rgba(151,104,232,.17), transparent 48%),
+                  radial-gradient(ellipse at 12% 38%, rgba(133,88,211,.10), transparent 42%);
+    }
+    header { background: rgba(250,248,255,.88); border-bottom-color: var(--line); }
+    .brand-mark { color: #fff; }
+    .nav-links { color: #6f6880; }
+    .nav-links a:hover, .nav-links a.active { color: #4c2587; }
+    .hero-copy, .section-head p, .service-card p, .project-info p,
+    .about-copy p, .contact-panel p, .cta-band p, footer { color: var(--muted); }
+    .hero-meta { color: var(--muted); }
+    .hero-meta strong { color: #241a38; }
+    .gradient-text { background: linear-gradient(100deg, #51258d 8%, #8d4fe0 53%, #b07af4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .eyebrow { color: #7140b3; }
+    .service-card, .project-card, .contact-panel {
+      background: linear-gradient(145deg, #fff, #f6f2fd);
+      border-color: rgba(76, 42, 124, .13);
+      box-shadow: 0 10px 30px rgba(57, 35, 91, .045);
+    }
+    .service-card h3, .project-info h3, .contact-panel h3 { color: #261b3a; }
+    .service-icon { background: rgba(151,91,255,.12); }
+    .service-tag { color: #7540bd; }
+    .filter-btn { color: #6f6880; border-color: rgba(76,42,124,.18); }
+    .filter-btn.active, .filter-btn:hover { background: rgba(151,91,255,.12); border-color: rgba(125,75,194,.42); color: #51258d; }
+    .project-visual { border-bottom: 1px solid rgba(76,42,124,.08); }
+    .about-art { border-color: rgba(76,42,124,.13); background: radial-gradient(circle at 50% 40%, rgba(139,77,220,.20), transparent 55%), #eee8fa; color: #7540bd; }
+    .ticks { color: #3d3153; }
+    .ticks li:before { color: #8750d2; }
+    .contact-detail { color: #56318b; }
+    input, textarea, select { background: #fff; color: #261b3a; border-color: rgba(76,42,124,.18); }
+    input::placeholder, textarea::placeholder { color: #9b93aa; }
+    select option { background: #fff; color: #261b3a; }
+    label { color: #4a3d5e; }
+    .form-note { color: var(--muted); }
+    .cta-band { border-color: rgba(125,75,194,.22); background: radial-gradient(ellipse at 80% 20%, rgba(135,76,225,.13), transparent 45%), #eee8fa; }
+    .cta-band h2 { color: #261b3a; }
+    footer { border-top-color: var(--line); }
+    .float-card { background: rgba(255,255,255,.92); border-color: rgba(76,42,124,.15); color: #56318b; box-shadow: 0 15px 45px rgba(50,30,80,.10); }
+    .orbit { border-color: rgba(126,79,190,.25); }
+    .orbit:before, .orbit:after { border-color: rgba(126,79,190,.18); }
+    .core { background: linear-gradient(145deg, #eee4ff, #fff 65%); border-color: rgba(126,79,190,.28); box-shadow: 0 0 90px rgba(137,76,235,.18), inset 0 0 45px rgba(145,87,230,.10); color: #7945c0; }
+    .menu-btn { color: #332447; border-color: var(--line); }
+    @media (max-width: 650px) {
+      .nav-links { background: #faf8ff; border-bottom-color: var(--line); }
+    }
+
+  
+    /* LIGHT THEME: white, soft lavender and purple */
+    :root {
+      --bg: #f7f5fc; --panel: #ffffff; --panel-2: #f0eafd;
+      --text: #211832; --muted: #6f6880; --line: rgba(49,31,78,.13);
+    }
+    body { background: var(--bg); color: var(--text); }
+    .top-glow { background: radial-gradient(ellipse at 72% 8%, rgba(151,104,232,.17), transparent 48%), radial-gradient(ellipse at 12% 38%, rgba(133,88,211,.10), transparent 42%); }
+    header { background: rgba(250,248,255,.90); border-bottom-color: var(--line); }
+    .nav-links { color: #6f6880; }
+    .nav-links a:hover, .nav-links a.active { color: #4c2587; }
+    .nav-cta, .btn { color: #fff; }
+    .btn.secondary { color: #6535a2; border-color: rgba(125,75,194,.4); }
+    .menu-btn { color: #332447; border-color: var(--line); }
+    .eyebrow { color: #7140b3; }
+    .gradient-text { background: linear-gradient(100deg, #51258d 8%, #8d4fe0 53%, #b07af4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy, .section-head p, .service-card p, .project-info p, .about-copy p, .contact-panel p, .cta-band p, footer, .hero-meta { color: var(--muted); }
+    .hero-meta strong { color: #241a38; }
+    .service-card, .project-card, .contact-panel { background: linear-gradient(145deg, #fff, #f6f2fd); border-color: rgba(76,42,124,.13); box-shadow: 0 10px 30px rgba(57,35,91,.045); }
+    .service-card h3, .project-info h3, .contact-panel h3 { color: #261b3a; }
+    .service-icon { background: rgba(151,91,255,.12); }
+    .service-tag { color: #7540bd; }
+    .portfolio { background: linear-gradient(180deg, transparent, rgba(130,91,190,.06), transparent); }
+    .filter-btn { color: #6f6880; border-color: rgba(76,42,124,.18); }
+    .filter-btn.active, .filter-btn:hover { background: rgba(151,91,255,.12); border-color: rgba(125,75,194,.42); color: #51258d; }
+    .project-visual { border-bottom: 1px solid rgba(76,42,124,.08); }
+    .about-art { border-color: rgba(76,42,124,.13); background: radial-gradient(circle at 50% 40%, rgba(139,77,220,.20), transparent 55%), #eee8fa; color: #7540bd; }
+    .ticks { color: #3d3153; }
+    .ticks li:before { color: #8750d2; }
+    .contact-detail { color: #56318b; }
+    input, textarea, select { background: #fff; color: #261b3a; border-color: rgba(76,42,124,.18); }
+    input::placeholder, textarea::placeholder { color: #9b93aa; }
+    select option { background: #fff; color: #261b3a; }
+    label { color: #4a3d5e; }
+    .form-note { color: var(--muted); }
+    .cta-band { border-color: rgba(125,75,194,.22); background: radial-gradient(ellipse at 80% 20%, rgba(135,76,225,.13), transparent 45%), #eee8fa; }
+    .cta-band h2 { color: #261b3a; }
+    footer { border-top-color: var(--line); }
+    .float-card { background: rgba(255,255,255,.94); border-color: rgba(76,42,124,.15); color: #56318b; box-shadow: 0 15px 45px rgba(50,30,80,.10); }
+    .orbit { border-color: rgba(126,79,190,.25); }
+    .orbit:before, .orbit:after { border-color: rgba(126,79,190,.18); }
+    .core { background: linear-gradient(145deg, #eee4ff, #fff 65%); border-color: rgba(126,79,190,.28); box-shadow: 0 0 90px rgba(137,76,235,.18), inset 0 0 45px rgba(145,87,230,.10); color: #7945c0; }
+    @media (max-width: 650px) { .nav-links { background: #faf8ff; border-bottom-color: var(--line); } }
+
+  </style>
+</head>
+<body>
+  <div class="top-glow"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Meet Creative Studio home">
+        <span class="brand-mark">M</span><span>MEET <span class="gradient-text">CREATIVE</span> STUDIO</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's Talk ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div class="reveal">
+        <span class="eyebrow">Creative minds. Digital impact.</span>
+        <h1>We turn ideas into<br><span class="gradient-text">visual magic.</span></h1>
+        <p class="hero-copy">Welcome to Meet Creative Studio. We create engaging animations, cinematic videos, stunning visual effects and modern websites that help brands stand out.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#portfolio">Explore Our Work <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Start a Project</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>06</strong>Creative services</div>
+          <div><strong>01</strong>Studio. Endless ideas.</div>
+          <div><strong>100%</strong>Creative focus</div>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-label="Creative studio illustration">
+        <div class="orbit"><div class="core">✦</div></div>
+        <div class="float-card one">✧ 2D / 3D Animation</div>
+        <div class="float-card two">◈ Visual Effects</div>
+        <div class="float-card three">▣ Digital Experiences</div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">What we do</span><h2>Creative services<br><span class="gradient-text">for every vision.</span></h2></div>
+          <p>From the first idea to the final delivery, we bring creativity and attention to detail to every project.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><div class="service-icon">🎨</div><h3>2D Animation</h3><p>Explainer videos, motion graphics, character animation and engaging animated stories.</p><span class="service-tag">Animate your ideas</span></article>
+          <article class="service-card reveal"><div class="service-icon">🧊</div><h3>3D Animation</h3><p>3D modeling, product visualization, character animation and immersive 3D scenes.</p><span class="service-tag">Bring depth to ideas</span></article>
+          <article class="service-card reveal"><div class="service-icon">🎬</div><h3>Video Editing</h3><p>Reels, YouTube videos, promotional edits, transitions, titles and storytelling.</p><span class="service-tag">Every frame matters</span></article>
+          <article class="service-card reveal"><div class="service-icon">🪄</div><h3>Compositing</h3><p>Green-screen keying, clean-ups, background replacement and seamless visual layers.</p><span class="service-tag">Make it seamless</span></article>
+          <article class="service-card reveal"><div class="service-icon">⚡</div><h3>VFX / Visual Effects</h3><p>Cinematic effects, CGI elements, creative effects and polished visual enhancements.</p><span class="service-tag">Make the impossible</span></article>
+          <article class="service-card reveal"><div class="service-icon">💻</div><h3>Website Design</h3><p>Modern portfolio sites, business websites, landing pages and responsive layouts.</p><span class="service-tag">Build your presence</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Selected projects</span><h2>Our creative <span class="gradient-text">showcase.</span></h2></div>
+          <p>A few sample project concepts to demonstrate the kind of work featured in our portfolio. Replace these with your real work.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filter portfolio projects">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="animation">Animation</button>
+          <button class="filter-btn" data-filter="video">Video & VFX</button>
+          <button class="filter-btn" data-filter="web">Web Design</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card reveal" data-category="animation"><div class="project-visual visual-a"><span>🪐</span></div><div class="project-info"><h3>Cosmic World</h3><p>3D Animation · Concept project</p></div></article>
+          <article class="project-card reveal" data-category="video"><div class="project-visual visual-b"><span>🎥</span></div><div class="project-info"><h3>Motion Stories</h3><p>Video Editing · Concept project</p></div></article>
+          <article class="project-card reveal" data-category="web"><div class="project-visual visual-c"><span>✧</span></div><div class="project-info"><h3>Nova Digital</h3><p>Website Design · Concept project</p></div></article>
+          <article class="project-card reveal" data-category="animation"><div class="project-visual visual-d"><span>🧩</span></div><div class="project-info"><h3>Playful Frames</h3><p>2D Animation · Concept project</p></div></article>
+          <article class="project-card reveal" data-category="video"><div class="project-visual visual-e"><span>✨</span></div><div class="project-info"><h3>Beyond Reality</h3><p>Compositing & VFX · Concept project</p></div></article>
+          <article class="project-card reveal" data-category="web"><div class="project-visual visual-f"><span>▣</span></div><div class="project-info"><h3>Creative Canvas</h3><p>Portfolio Website · Concept project</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-art reveal">✦</div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">A little about us</span>
+          <h2>Creativity is at the heart of <span class="gradient-text">everything.</span></h2>
+          <p>Meet Creative Studio is a creative freelance studio focused on animation, video production, visual effects and website design. Our goal is simple: understand your idea, shape it with creativity and deliver work that makes an impact.</p>
+          <p>Whether you're a startup, creator, small business or growing brand, let's create something memorable together.</p>
+          <ul class="ticks"><li>Creative-first approach</li><li>Clear communication</li><li>Detail-focused work</li><li>Responsive design</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Let's create together</span><h2>Have a project in <span class="gradient-text">mind?</span></h2></div>
+          <p>Tell us a little about your project. Send your enquiry directly through WhatsApp.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-panel reveal">
+            <h3>Let's talk about your idea.</h3>
+            <p>Share your requirements, timeline or questions. We'll connect and discuss the next steps.</p>
+            <div class="contact-detail"><span>✉</span><span>Email: Add your email address</span></div>
+            <div class="contact-detail"><span>◉</span><span>WhatsApp: Add your business number</span></div>
+            <div class="contact-detail"><span>⌖</span><span>Available for freelance projects</span></div>
+          </div>
+          <div class="contact-panel reveal">
+            <form id="contactForm">
+              <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Enter your name"></div>
+              <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+              <div class="field"><label for="service">Service required *</label><select id="service" name="service" required><option value="">Choose a service</option><option>2D Animation</option><option>3D Animation</option><option>Video Editing</option><option>Compositing</option><option>VFX / Visual Effects</option><option>Website Design</option><option>Other / Multiple Services</option></select></div>
+              <div class="field"><label for="budget">Estimated budget</label><select id="budget" name="budget"><option value="">Select budget</option><option>Under ₹5,000</option><option>₹5,000 – ₹15,000</option><option>₹15,000 – ₹30,000</option><option>₹30,000+</option><option>Let's discuss</option></select></div>
+              <div class="field full"><label for="message">Project details *</label><textarea id="message" name="message" required placeholder="Tell us about your project..."></textarea></div>
+              <button class="btn" type="submit">Send Enquiry on WhatsApp ↗</button>
+              <p class="form-note">This form opens WhatsApp with your enquiry. Your details are not stored on this demo website.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band reveal">
+        <div><h2>Ready to make something amazing?</h2><p>Let's turn your next big idea into reality.</p></div>
+        <a class="btn" href="#contact">Start a Conversation ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Meet Creative Studio. All rights reserved.</span>
+      <div class="socials"><a href="#contact">Contact</a><a href="#portfolio">Portfolio</a><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // IMPORTANT: Replace this with your WhatsApp number including country code.
+    // India example: 91 followed by your 10-digit mobile number. Do not use +, spaces or dashes.
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".project-card").forEach(card => {
+          card.style.display = filter === "all" || card.dataset.category === filter ? "" : "none";
+        });
+      });
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
+        alert("Please add your WhatsApp number in the code first. Find WHATSAPP_NUMBER near the bottom of the HTML file.");
+        return;
+      }
+
+      const data = new FormData(form);
+      const message = [
+        "Hello Meet Creative Studio!",
+        "",
+        "I would like to enquire about a project.",
+        "Name: " + data.get("name"),
+        "Email: " + (data.get("email") || "Not provided"),
+        "Service: " + data.get("service"),
+        "Budget: " + (data.get("budget") || "Not specified"),
+        "Project details: " + data.get("message")
+      ].join("\n");
+
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
